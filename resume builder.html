@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Next‑Level Resume Builder</title>
+
+    <link rel="stylesheet" href="resumeb.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">🔷</div>
+          <div>
+            <div>ResumeCraft</div>
+            <div class="chip">Beautiful • Interactive • Instant</div>
+          </div>
+        </div>
+        <div class="actions">
+          <label class="switch" id="modeToggle" title="Dark / Light">
+            <span>🌗</span><span>Mode</span>
+          </label>
+          <div class="switch" title="Accent color">
+            <div
+              class="color-dot"
+              data-accent="#ff6b6b"
+              style="background: #ff6b6b"
+            ></div>
+            <div
+              class="color-dot"
+              data-accent="#4dabf7"
+              style="background: #4dabf7"
+            ></div>
+            <div
+              class="color-dot"
+              data-accent="#51cf66"
+              style="background: #51cf66"
+            ></div>
+            <div
+              class="color-dot"
+              data-accent="#f59f00"
+              style="background: #f59f00"
+            ></div>
+            <div
+              class="color-dot"
+              data-accent="#be4bdb"
+              style="background: #be4bdb"
+            ></div>
+          </div>
+          <select id="templateSelect" class="template-select" title="Template">
+            <option value="1">Template • Minimal</option>
+            <option value="2">Template • Sidebar</option>
+            <option value="3">Template • Focus</option>
+          </select>
+          <button class="btn ghost" id="resetBtn" title="Clear all data">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Left: Form -->
+      <form class="form" id="form" autocomplete="off">
+        <!-- Photo -->
+        <div class="section">
+          <h3>Profile Photo</h3>
+          <div class="drop" id="dropzone">
+            📸 Drag & Drop or Click to Upload
+            <input class="sr" type="file" id="photoInput" accept="image/*" />
+          </div>
+          <div class="hint">Tip: use a square image for best results.</div>
+        </div>
+
+        <!-- Personal -->
+        <div class="section">
+          <h3>Personal</h3>
+          <div class="row">
+            <input class="in" id="name" placeholder="Full Name" />
+            <input
+              class="in"
+              id="role"
+              placeholder="Job Title (e.g., Front‑End Developer)"
+            />
+          </div>
+          <div class="row">
+            <input class="in" id="email" placeholder="📧 Email" />
+            <input class="in" id="phone" placeholder="📞 Phone" />
+          </div>
+          <div class="row">
+            <input class="in" id="location" placeholder="📍 Location" />
+            <input
+              class="in"
+              id="website"
+              placeholder="🌐 Portfolio / Website"
+            />
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="section">
+          <h3>
+            Summary
+            <button
+              type="button"
+              class="btn"
+              id="aiSummaryBtn"
+              style="margin-left: 8px"
+            >
+              🤖 Suggest
+            </button>
+          </h3>
+          <textarea
+            class="in"
+            id="summary"
+            placeholder="Short professional summary... (2‑4 lines)"
+          ></textarea>
+        </div>
+
+        <!-- Skills -->
+        <div class="section">
+          <h3>
+            Skills (comma separated)
+            <button
+              type="button"
+              class="btn ghost"
+              id="aiSkillsBtn"
+              style="margin-left: 8px"
+            >
+              ✨ Suggest
+            </button>
+          </h3>
+          <input
+            class="in"
+            id="skills"
+            placeholder="HTML, CSS, JavaScript, React, UI Design"
+          />
+        </div>
+
+        <!-- Experience -->
+        <div class="section">
+          <h3>Experience Timeline</h3>
+          <div class="row-1">
+            <input
+              class="in"
+              id="xp1_role"
+              placeholder="Role • e.g., Front‑End Developer"
+            />
+            <div class="row">
+              <input
+                class="in"
+                id="xp1_org"
+                placeholder="Company • e.g., Pixel Labs"
+              />
+              <input
+                class="in"
+                id="xp1_meta"
+                placeholder="Dates • e.g., 2023 – 2025"
+              />
+            </div>
+            <textarea
+              class="in"
+              id="xp1_desc"
+              placeholder="Impact / achievements..."
+            ></textarea>
+          </div>
+          <div class="row-1" style="margin-top: 8px">
+            <input class="in" id="xp2_role" placeholder="Role" />
+            <div class="row">
+              <input class="in" id="xp2_org" placeholder="Company" />
+              <input class="in" id="xp2_meta" placeholder="Dates" />
+            </div>
+            <textarea
+              class="in"
+              id="xp2_desc"
+              placeholder="Impact / achievements..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section">
+          <h3>Education</h3>
+          <div class="row-1">
+            <input
+              class="in"
+              id="ed1_school"
+              placeholder="School • e.g., Tech University"
+            />
+            <div class="row">
+              <input
+                class="in"
+                id="ed1_degree"
+                placeholder="Degree • e.g., B.Tech CSE"
+              />
+              <input
+                class="in"
+                id="ed1_meta"
+                placeholder="Years • e.g., 2020 – 2024"
+              />
+            </div>
+            <textarea
+              class="in"
+              id="ed1_desc"
+              placeholder="Highlights, GPA, activities..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+          <h3>Projects</h3>
+          <div class="row-1">
+            <input
+              class="in"
+              id="pr1_name"
+              placeholder="Project name • e.g., SmartShop"
+            />
+            <input class="in" id="pr1_link" placeholder="Link • https://..." />
+            <textarea
+              class="in"
+              id="pr1_desc"
+              placeholder="What it does, tech used, your role..."
+            ></textarea>
+          </div>
+          <div class="row-1" style="margin-top: 8px">
+            <input class="in" id="pr2_name" placeholder="Project name" />
+            <input class="in" id="pr2_link" placeholder="Link" />
+            <textarea
+              class="in"
+              id="pr2_desc"
+              placeholder="Description..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="section" style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button type="button" class="btn" id="demoBtn">
+            ⚡ Quick Demo Data
+          </button>
+          <button type="button" class="btn ghost" id="copyJsonBtn">
+            📋 Copy JSON
+          </button>
+        </div>
+      </form>
+
+      <!-- Right: Preview -->
+      <div class="preview-wrap">
+        <div id="resume" class="resume template-1">
+          <!-- content injected via JS -->
+        </div>
+      </div>
+    </div>
+
+    <script src="resumeb.js"></script>
+  </body>
+</html>

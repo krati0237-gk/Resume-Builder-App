@@ -1,0 +1,496 @@
+:root {
+  --bg1: #6a11cb;
+  /* gradient start */
+  --bg2: #2575fc;
+  /* gradient end   */
+  --card: #ffffff;
+  --muted: #f5f7fb;
+  /* light surfaces */
+  --text: #1f2430;
+  --sub: #5a6272;
+  /* light text     */
+  --ring: rgba(0, 0, 0, .08);
+  --accent: #ff6b6b;
+  /* default accent */
+  --radius: 16px;
+  --shadow: 0 18px 45px rgba(0, 0, 0, .22);
+}
+
+body.dark {
+  --card: #1b1e25;
+  --muted: #151922;
+  --text: #e8ecf3;
+  --sub: #98a3b3;
+  --ring: rgba(255, 255, 255, .08);
+  --shadow: 0 18px 45px rgba(0, 0, 0, .5);
+}
+
+/* ------------------------------
+       GLOBAL / BACKDROP
+       ------------------------------ */
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(120deg, var(--bg1), var(--bg2));
+  background-size: 200% 200%;
+  animation: bgMove 12s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+@keyframes bgMove {
+  0% {
+    background-position: 0% 50%
+  }
+
+  50% {
+    background-position: 100% 50%
+  }
+
+  100% {
+    background-position: 0% 50%
+  }
+}
+
+/* ------------------------------
+       APP LAYOUT
+       ------------------------------ */
+.app {
+  width: min(1200px, 96vw);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  outline: 1px solid var(--ring);
+}
+
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  border-bottom: 1px solid var(--ring);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: .2px
+}
+
+.brand .logo {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  font-weight: 900;
+  box-shadow: 0 10px 18px color-mix(in oklab, var(--accent) 32%, transparent);
+}
+
+.chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap
+}
+
+.switch {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  background: var(--muted);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  border: 1px solid var(--ring);
+}
+
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  outline: 1px solid var(--ring);
+  cursor: pointer
+}
+
+.template-select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ring);
+  background: var(--card);
+  color: var(--text)
+}
+
+.form {
+  padding: 18px;
+  background: var(--card);
+  border-right: 1px solid var(--ring);
+  overflow: auto;
+  max-height: 70dvh
+}
+
+.preview-wrap {
+  padding: 18px;
+  background: var(--card);
+  perspective: 1000px;
+  overflow: auto;
+  max-height: 70dvh
+}
+
+/* ------------------------------
+       FORM STYLES
+       ------------------------------ */
+.section {
+  margin: 14px 0 18px
+}
+
+.section h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--sub)
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px
+}
+
+.row-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px
+}
+
+.in {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ring);
+  background: var(--muted);
+  color: var(--text);
+  outline: none;
+  transition: border .2s, background .2s, box-shadow .2s;
+}
+
+.in:focus {
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--ring));
+  background: color-mix(in oklab, var(--muted) 85%, var(--card));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent)
+}
+
+textarea.in {
+  min-height: 96px;
+  resize: vertical
+}
+
+.btn {
+  padding: 11px 14px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 10px 22px color-mix(in oklab, var(--accent) 30%, transparent);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px)
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--ring)
+}
+
+.drop {
+  border: 1.6px dashed color-mix(in oklab, var(--accent) 50%, var(--ring));
+  background: var(--muted);
+  padding: 14px;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer
+}
+
+.drop.drag {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  background: color-mix(in oklab, var(--muted) 75%, var(--card))
+}
+
+.drop img {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  display: block;
+  margin: 8px auto 0
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--sub)
+}
+
+/* ------------------------------
+       RESUME PREVIEW (TEMPLATES)
+       ------------------------------ */
+.resume {
+  background: var(--muted);
+  border-radius: 18px;
+  padding: 24px;
+  min-height: 66dvh;
+  transform-style: preserve-3d;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+  transition: transform .25s ease, background .2s;
+}
+
+/* header */
+.r-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--ring)
+}
+
+.r-head img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent)
+}
+
+.r-name {
+  font-size: 26px;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: .2px
+}
+
+.r-role {
+  margin: 2px 0 0;
+  color: var(--sub)
+}
+
+.r-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--sub)
+}
+
+.r-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px
+}
+
+.r-sec {
+  margin: 18px 0 0
+}
+
+.r-sec h4 {
+  margin: 0 0 10px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: .16em
+}
+
+.lead {
+  color: var(--sub);
+  line-height: 1.6;
+  margin: 0
+}
+
+/* skills */
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  background: color-mix(in oklab, var(--accent) 12%, var(--muted));
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--accent) 28%, var(--ring))
+}
+
+.bar {
+  background: color-mix(in oklab, var(--accent) 10%, var(--card));
+  border-radius: 999px;
+  overflow: hidden;
+  height: 8px;
+  border: 1px solid color-mix(in oklab, var(--accent) 26%, var(--ring))
+}
+
+.bar>span {
+  display: block;
+  height: 100%;
+  background: var(--accent)
+}
+
+/* Template variations (T1 minimal / T2 left sidebar / T3 center header) */
+.template-1 .r-head {
+  align-items: flex-start
+}
+
+.template-2 .resume {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 16px
+}
+
+.template-2 .r-head {
+  grid-column: 1 / -1
+}
+
+.template-2 .left-col {
+  background: color-mix(in oklab, var(--accent) 8%, var(--muted));
+  padding: 16px;
+  border-radius: 14px
+}
+
+.template-3 .r-head {
+  flex-direction: column;
+  align-items: flex-start
+}
+
+.template-3 .r-name {
+  font-size: 28px
+}
+
+/* utilities */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0
+}
+
+/* responsiveness */
+@media (max-width: 980px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .form,
+  .preview-wrap {
+    max-height: none
+  }
+}
+
+/* timeline */
+.timeline {
+  position: relative;
+  padding-left: 22px
+}
+
+.timeline:before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  bottom: 6px;
+  width: 2px;
+  background: color-mix(in oklab, var(--accent) 35%, var(--ring))
+}
+
+.tl-item {
+  position: relative;
+  margin: 0 0 14px;
+  padding-left: 12px
+}
+
+.tl-item:before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent)
+}
+
+.tl-role {
+  font-weight: 700
+}
+
+.tl-meta {
+  font-size: 12px;
+  color: var(--sub);
+  margin-bottom: 6px
+}
+
+/* projects */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--ring);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .08)
+}
